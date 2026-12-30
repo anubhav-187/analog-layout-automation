@@ -1,0 +1,23 @@
+
+* NMOS Current Mirror Circuit
+
+* Supply voltage
+VDD vdd 0 DC 5
+
+* Reference current
+IREF vdd vbias DC 100u
+
+* NMOS transistors
+M1 vbias vbias 0 0 NMOS W=10u L=1u
+M2 vout vbias 0 0 NMOS W=10u L=1u
+
+* Output load resistor
+RLOAD vdd vout 10k
+
+* NMOS model
+.model NMOS NMOS (LEVEL=1 VTO=0.7 KP=200u LAMBDA=0.02)
+
+* DC operating point analysis
+.op
+
+.end

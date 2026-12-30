@@ -1,7 +1,6 @@
-
+from result_analyzer import SimulationResultAnalyzer
 import subprocess
 from pathlib import Path
-from result_analyzer import SimulationResultAnalyzer
 
 
 class SpiceSimulator:
@@ -26,9 +25,9 @@ class SpiceSimulator:
             return False
 
         print("Simulation successful!")
-
+        print("\n===== NGSPICE OUTPUT =====")
         analyzer = SimulationResultAnalyzer(result.stdout)
-        analyzer.display_results()
+        analyzer.display_current_mirror_results()
 
         return True
 
@@ -36,7 +35,7 @@ class SpiceSimulator:
 if __name__ == "__main__":
 
     simulator = SpiceSimulator(
-        "circuits/voltage_divider.cir"
+        "circuits/nmos_current_mirror.cir"
     )
 
     simulator.run_simulation()
