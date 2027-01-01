@@ -1,6 +1,7 @@
-from result_analyzer import SimulationResultAnalyzer
 import subprocess
+import argparse
 from pathlib import Path
+from result_analyzer import SimulationResultAnalyzer
 
 
 class SpiceSimulator:
@@ -11,7 +12,9 @@ class SpiceSimulator:
     def run_simulation(self):
 
         if not self.netlist_path.exists():
-            raise FileNotFoundError("Netlist not found")
+            raise FileNotFoundError(
+                f"Netlist not found: {self.netlist_path}"
+            )
 
         result = subprocess.run(
             ["ngspice", "-b", str(self.netlist_path)],
@@ -26,6 +29,7 @@ class SpiceSimulator:
 
         print("Simulation successful!")
         print("\n===== NGSPICE OUTPUT =====")
+
         analyzer = SimulationResultAnalyzer(result.stdout)
         analyzer.display_current_mirror_results()
 
@@ -34,9 +38,19 @@ class SpiceSimulator:
 
 if __name__ == "__main__":
 
-    simulator = SpiceSimulator(
-        "circuits/nmos_current_mirror.cir"
+    parser = argparse.ArgumentParser(
+        description="Analog Circuit Simulation Framework"
     )
 
-    simulator.run_simulation()
+    parser.add_argument(
+        "circuit",
+        choices=["nmos", "pmos"],
+        help="Select circuit type"
+    )
 
+    args = parser.parse_args()
+
+    netlist_path = f"circuits/{args.circuit}_current_mirror.cir"
+
+    simulator = SpiceSimulator(netlist_path)
+    simulator.run_simulation()
