@@ -1,0 +1,22 @@
+* PMOS Current Mirror Circuit
+
+* Supply voltage
+VDD vdd 0 DC 5
+
+* Reference current
+IREF vbias 0 DC 100u
+
+* PMOS transistors
+M1 vbias vbias vdd vdd PMOS W=10u L=1u
+M2 vout vbias vdd vdd PMOS W=10u L=1u
+
+* Output load resistor
+RLOAD vout 0 10k
+
+* PMOS model
+.model PMOS PMOS (LEVEL=1 VTO=-0.7 KP=200u LAMBDA=0.02)
+
+* DC operating point analysis
+.op
+
+.end
