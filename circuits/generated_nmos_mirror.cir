@@ -1,0 +1,9 @@
+* Generated NMOS Current Mirror
+VDD vdd 0 DC 5
+IREF vdd vbias DC 100u
+M1 vbias vbias 0 0 NMOS W=10u L=1u
+M2 vout vbias 0 0 NMOS W=10u L=1u
+RLOAD vdd vout 10k
+.model NMOS NMOS (LEVEL=1 VTO=0.7 KP=200u LAMBDA=0.02)
+.OP
+.END

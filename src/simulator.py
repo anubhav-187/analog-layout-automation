@@ -44,13 +44,19 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "circuit",
-        choices=["nmos", "pmos"],
+        choices=["nmos", "pmos", "generated"],
         help="Select circuit type"
     )
 
     args = parser.parse_args()
 
-    netlist_path = f"circuits/{args.circuit}_current_mirror.cir"
+    netlist_files = {
+        "nmos": "circuits/nmos_current_mirror.cir",
+        "pmos": "circuits/pmos_current_mirror.cir",
+        "generated": "circuits/generated_nmos_mirror.cir"
+    }
+
+    netlist_path = netlist_files[args.circuit]
 
     simulator = SpiceSimulator(netlist_path)
     simulator.run_simulation()
