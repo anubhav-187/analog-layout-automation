@@ -101,3 +101,33 @@ This framework is being developed incrementally, with individual modules tested 
 Electronics and Communication Engineering
 
 GitHub: [https://github.com/anubhav-187](https://github.com/anubhav-187)
+
+
+## Implemented Features
+
+- Python-based SPICE netlist generation.
+- NMOS and PMOS current mirror simulations using ngspice.
+- MOSFET operating parameter extraction and current mismatch calculation.
+- Automated MOSFET width sweep (5u, 10u, 20u).
+- CSV reports and Matplotlib graph generation.
+- Unit testing using Pytest.
+
+## Parameter Sweep Results
+
+| MOSFET Width | Current Mismatch |
+|---|---:|
+| 5u | 5.481% |
+| 10u | 5.743% |
+| 20u | 5.929% |
+
+### Generated Graph
+
+![Current Mirror Parameter Sweep](simulations/parameter_sweep/mismatch_vs_width.png)
+
+Run parameter sweep: `python -m src.parameter_sweep`
+
+Run tests: `python -m pytest tests/ -v`
+
+## Current Development Status
+
+SPICE simulation, result analysis, parameter sweep, CSV reporting and graph generation are implemented. Analog physical layout automation, DRC and LVS verification remain planned.
