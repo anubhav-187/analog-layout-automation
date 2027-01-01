@@ -76,6 +76,7 @@ RLOAD vdd vout 10k
     def save_results(self):
 
         output_file = Path("simulations/parameter_sweep/results.csv")
+        output_file.parent.mkdir(parents=True, exist_ok=True)
 
         with output_file.open("w", newline="") as file:
 
